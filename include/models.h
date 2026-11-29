@@ -20,13 +20,9 @@ class LinearRegression {
 template <typename T>
 class LogisticRegression {
     public:
-        std::vector<T> p; // probability
-        std::vector<T> t; // logits
-        std::vector<T> y; // label
-        std::vector<T> X; // features
         float cross_entropy(std::vector<T>& loss, std::vector<T>& p, std::vector<T>& y);
-        float sigmoid(float x) { return 1 / (1 + std::exp(x)); }
-        std::pair<std::vector<std::vector<T>>, T> gradient_descent(const std::vector<std::vector<T>>& beta_0_now, const std::vector<std::vector<T>>& beta_1_now, T L);
+        T sigmoid(T x) { return 1 / (1 + std::exp(-x)); }
+        std::vector<T> gradient_descent(std::vector<T>&  beta_now, std::vector<T>& X, std::vector<T>& y, T L);
 };
 
 // K-Nearest neighbor classifier.

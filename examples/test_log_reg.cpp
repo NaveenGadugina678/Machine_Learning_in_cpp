@@ -21,14 +21,15 @@ int main(void) {
     std::cin >> label[i];
   }
 
-  int epochs = 5000, alpha = 1e-5;
+  int epochs = 5000;
+  float alpha = 1e-5;
   std::cout << "Enter epochs and learning rate : ";
   std::cin >> epochs >> alpha;
 
-  std::vector<std::vector<float>> beta(n, std::vector<float> (2));
+  std::vector<float> beta(2);
 
   for (size_t i = 0 ; i < epochs ; ++i) {
-    beta = lr.gradient_descent(beta, L);
+    beta = lr.gradient_descent(beta, features, label, alpha);
   }
 
   char yes_or_no;
@@ -37,12 +38,12 @@ int main(void) {
 
   while (yes_or_no == 'y') {
       float X_test;
-      std::cout << "X : \n";
+      std::cout << "X : ";
       std::cin >> X_test;
 
       float t_test, p_test;
       t_test = beta[0] + beta[1] * X_test;
-      p_test = lr.sigmoid(t_test);
+      p_test = lr.sigmoid(t_test) >= 0.5 ? 1 : 0;
       std::cout << p_test << "\n";
 
       std::cout << "Do you want to test [y/n]? : ";
