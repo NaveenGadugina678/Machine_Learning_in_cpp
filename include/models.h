@@ -1,6 +1,5 @@
 #pragma once
 #include "config.h"
-#include <cmath>
 
 // This file contains Machine Learning models.
 // you can use by including " #include "models.h" "
