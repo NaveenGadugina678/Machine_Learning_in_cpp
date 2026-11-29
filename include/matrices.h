@@ -7,7 +7,14 @@
 // to the operation to be performed.
 
 namespace matrix {
+    // Mat definition.
+    typedef struct {
+        size_t rows;
+        size_t cols;
 
+        float* data;
+    } Mat; // change need to be made from 2D vector to Mat.
+    
     //matrix multiplication.
     template <typename T>
     std::vector<std::vector<T>> multiplication(const std::vector<std::vector<T>>& A, const std::vector<std::vector<T>>& B) {
