@@ -9,3 +9,6 @@ include_directories(include)
 
 add_executable( trial 
                 examples/KNearest.cpp)
+                
+add_executable( bin/log_reg 
+                examples/tesst_log_reg.cpp)
